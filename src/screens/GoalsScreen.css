@@ -1,0 +1,127 @@
+.goals-stack {
+  margin-top: 1.25rem;
+}
+
+.goals-stack .empty {
+  margin-top: 0;
+}
+
+/* The top of a goal card opens it to update. */
+.goal-card-btn {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  margin-bottom: 0.875rem;
+  text-align: left;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.goal-card-btn:active {
+  transform: scale(0.98);
+}
+
+.goal-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Money runs wider than the water count, so the figure steps down a size. */
+.life-number {
+  font-size: 2.25rem;
+}
+
+.goal-caption[data-emphasis] {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* To-do */
+.todo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  margin: -0.375rem -0.5rem 0.375rem 0;
+}
+
+.todos {
+  display: grid;
+  margin-bottom: 0.5rem;
+}
+
+.todo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0;
+  text-align: left;
+}
+
+li + li > .todo {
+  border-top: 1px solid var(--line);
+}
+
+.todo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-state) ease;
+}
+
+.todo[aria-pressed='true'] .skin-check {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+
+.todo[aria-pressed='true'] .todo-text {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.todo-add {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-add .field-input {
+  flex: 1;
+}
+
+/* Reached goals fold away under one row. */
+.reached-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.reached-summary::-webkit-details-marker {
+  display: none;
+}
+
+.reached-summary .caption {
+  margin-left: auto;
+}
+
+.reached-chevron {
+  color: var(--text-3);
+  transition: transform var(--dur-state) var(--ease-out);
+}
+
+.reached[open] .reached-chevron {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-card-btn,
+  .reached-chevron {
+    transition: none;
+  }
+}

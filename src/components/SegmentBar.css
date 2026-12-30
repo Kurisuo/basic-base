@@ -1,0 +1,28 @@
+.segbar {
+  display: flex;
+  gap: 3px;
+}
+
+.segbar-seg {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--track);
+  overflow: hidden;
+}
+
+/* A transition, not a keyframe: rapid taps retarget from wherever the fill is. */
+.segbar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform var(--dur-state) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segbar-fill {
+    transition: none;
+  }
+}

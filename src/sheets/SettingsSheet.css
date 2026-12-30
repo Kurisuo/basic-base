@@ -1,0 +1,39 @@
+.goals {
+  margin-top: 1rem;
+}
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+}
+
+.goal-row[data-stacked] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+}
+
+.goal-row[data-stacked] .segmented-item {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.25rem;
+}
+
+.goal-row + .goal-row {
+  border-top: 1px solid var(--line);
+}
+
+.goals-data {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.goals-footer {
+  margin-top: 1rem;
+  text-align: center;
+}

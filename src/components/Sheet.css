@@ -1,0 +1,118 @@
+/* Both layers sit above the tab bar: a sheet is a modal task. */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  min-height: 100dvh;
+  background: var(--scrim);
+  /* Dims 1:1 with the drag, so the scrim tracks the finger too. */
+  opacity: calc(1 - var(--drawer-swipe-progress));
+  transition: opacity var(--dur-sheet) var(--ease-drawer);
+}
+
+/* iOS: an absolute backdrop covers the whole visible viewport. */
+@supports (-webkit-touch-callout: none) {
+  .sheet-backdrop {
+    position: absolute;
+  }
+}
+
+.sheet-backdrop[data-starting-style],
+.sheet-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.sheet-backdrop[data-swiping] {
+  transition-duration: 0ms;
+}
+
+.sheet-backdrop[data-ending-style] {
+  transition-duration: calc(var(--drawer-swipe-strength) * 400ms);
+}
+
+.sheet-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  /* Extra surface below the fold so an upward over-drag never shows a gap. */
+  --bleed: 3rem;
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(88dvh + var(--bleed));
+  margin-bottom: calc(-1 * var(--bleed));
+  padding: 0.5rem var(--gutter) calc(1rem + var(--safe-bottom) + var(--bleed));
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--surface);
+  outline: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  will-change: transform;
+  transform: translateY(var(--drawer-swipe-movement-y));
+  transition: transform var(--dur-sheet) var(--ease-drawer);
+}
+
+.sheet[data-tall] {
+  height: calc(92dvh + var(--bleed));
+  max-height: calc(92dvh + var(--bleed));
+}
+
+/* Leaves the way it came in. */
+.sheet[data-starting-style],
+.sheet[data-ending-style] {
+  transform: translateY(calc(100% - var(--bleed) + 2px));
+}
+
+/* A harder flick closes faster. */
+.sheet[data-ending-style] {
+  transition-duration: calc(var(--drawer-swipe-strength) * 400ms);
+}
+
+.sheet[data-swiping] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sheet-handle {
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 999px;
+  background: var(--track-strong);
+}
+
+.sheet-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+.sheet-description {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: opacity 200ms ease;
+  }
+
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    transform: translateY(var(--drawer-swipe-movement-y));
+    opacity: 0;
+  }
+
+  .sheet-backdrop,
+  .sheet-backdrop[data-ending-style] {
+    transition: opacity 200ms ease;
+  }
+}

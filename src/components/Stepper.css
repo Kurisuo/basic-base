@@ -1,0 +1,61 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.stepper-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.stepper-input {
+  width: 3ch;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepper-unit {
+  font-size: 0.9375rem;
+  color: var(--text-3);
+}
+
+/* Half steps like 12.5 need a fourth character. */
+.stepper[data-decimal] .stepper-input {
+  width: 4ch;
+}
+
+.stepper[data-size='compact'] .stepper-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.stepper[data-size='large'] {
+  gap: 1.25rem;
+}
+
+.stepper[data-size='large'] .stepper-btn {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.stepper[data-size='large'] .stepper-input {
+  width: 3.2ch;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stepper-btn[data-disabled] {
+  opacity: 0.35;
+  cursor: default;
+}

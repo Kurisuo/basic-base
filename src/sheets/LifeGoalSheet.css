@@ -1,0 +1,103 @@
+.goal-update,
+.goal-fields {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1.25rem;
+}
+
+.goal-update-input {
+  min-height: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-history {
+  margin-top: 1rem;
+}
+
+.goal-history-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-history-row + .goal-history-row {
+  border-top: 1px solid var(--line);
+}
+
+.goal-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.goal-details-summary {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+  cursor: pointer;
+}
+
+.goal-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.goal-details .goal-fields {
+  margin-top: 0.25rem;
+}
+
+.goal-delete {
+  margin-top: 1.25rem;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.unit-row {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.unit-chip {
+  flex: none;
+  min-width: 3rem;
+  min-height: 3rem;
+  border-radius: var(--radius-control);
+  background: var(--track);
+  font-weight: 700;
+  color: var(--text-2);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-state) ease,
+    color var(--dur-state) ease;
+}
+
+.unit-chip:active {
+  transform: scale(0.96);
+}
+
+.unit-chip[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.unit-input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-chip {
+    transition: none;
+  }
+}

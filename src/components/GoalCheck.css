@@ -1,0 +1,31 @@
+/* Reaching a goal happens once a day, so it earns a small entrance. */
+.goal-check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 0;
+  transform: scale(0.9);
+  filter: blur(2px);
+  transition:
+    opacity var(--dur-state) var(--ease-out),
+    transform var(--dur-state) var(--ease-out),
+    filter var(--dur-state) var(--ease-out);
+}
+
+.goal-check[data-met] {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-check {
+    transform: none;
+    filter: none;
+    transition: opacity var(--dur-state) ease;
+  }
+}

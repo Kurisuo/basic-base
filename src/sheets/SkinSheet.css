@@ -1,0 +1,55 @@
+.routine {
+  margin-top: 1.25rem;
+}
+
+.routine-title {
+  margin: 0 0 0.5rem 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.routine-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step-edit {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.step-edit-top {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.step-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.step-tools {
+  display: flex;
+}
+
+.step-tool {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.step-days .step-day {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.routine-add {
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  min-height: 2.75rem;
+}
